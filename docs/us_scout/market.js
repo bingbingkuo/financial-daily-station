@@ -1,18 +1,18 @@
 window.US_MARKET_OVERVIEW = {
   "sox": {
-    "close": null,
-    "chg_pct": null,
+    "close": 9438.7099609375,
+    "chg_pct": 2.7430930231989548,
     "ytd": null
   },
   "ndx": {
     "close": null,
     "chg_pct": null,
-    "ytd": 3.8469759914624655
+    "ytd": null
   },
   "dji": {
     "close": null,
     "chg_pct": null,
-    "ytd": null
+    "ytd": 5.04592644599194
   },
   "vix": {
     "close": null,
@@ -22,7 +22,7 @@ window.US_MARKET_OVERVIEW = {
     "close": null
   },
   "tyx": {
-    "close": 5.324999809265137
+    "close": null
   },
   "spy_ytd": null
 };
