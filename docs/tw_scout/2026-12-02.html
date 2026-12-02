@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股選股雷達 · 2026-12-02 · 財經日報站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --dr-bg:#0d1117; --dr-surface:#161b22; --dr-surface2:#21262d; --dr-border:#30363d;
+  --dr-text:#e6edf3; --dr-muted:#7d8590; --dr-tw:#ef4444; --dr-us:#22c55e; --dr-pod:#a78bfa;
+  --dr-twma:#2dd4bf; --dr-all:#f59e0b; --dr-radius:8px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --dr-bg:#f6f8fa; --dr-surface:#ffffff; --dr-surface2:#f0f2f5;
+    --dr-border:#d0d7de; --dr-text:#1f2328; --dr-muted:#656d76;
+  }
+}
+:root[data-theme="dark"]  { --dr-bg:#0d1117;--dr-surface:#161b22;--dr-surface2:#21262d;--dr-border:#30363d;--dr-text:#e6edf3;--dr-muted:#7d8590; }
+:root[data-theme="light"] { --dr-bg:#f6f8fa;--dr-surface:#ffffff;--dr-surface2:#f0f2f5;--dr-border:#d0d7de;--dr-text:#1f2328;--dr-muted:#656d76; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+/* 注意：下面的殼層樣式全部用 .dr- 前綴 class 跟 --dr- 前綴變數，
+   跟被包進來的報告自己的 CSS（.nav/.header/--bg 這類常見命名、
+   甚至 body{} 全站選取器）完全不共用命名，兩邊不會互相覆蓋。
+   側欄／頂部列因此不管包哪份報告，字體、字級、顏色都固定一致。 */
+.dr-layout {
+  display:flex; min-height:100vh;
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.dr-sidebar {
+  width:220px; flex-shrink:0; background:var(--dr-surface); border-right:1px solid var(--dr-border);
+  display:flex; flex-direction:column; position:fixed; top:0; left:0; bottom:0; z-index:50; overflow-y:auto;
+}
+.dr-brand { padding:20px 18px 16px; border-bottom:1px solid var(--dr-border); text-decoration:none; display:block; }
+.dr-brand-name { font-size:14px; font-weight:700; letter-spacing:.5px; color:var(--dr-text); }
+.dr-brand-sub  { font-size:11px; color:var(--dr-muted); margin-top:2px; }
+.dr-nav { padding:12px 8px; flex:1; }
+.dr-nav-item {
+  display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:6px;
+  font-size:13.5px; font-weight:500; color:var(--dr-muted); text-decoration:none; margin-bottom:2px;
+}
+.dr-nav-item:hover { background:var(--dr-surface2); color:var(--dr-text); }
+.dr-nav-item.active { color:var(--dr-text); background:var(--dr-surface2); }
+.dr-nav-item.soon { opacity:.5; pointer-events:none; }
+.dr-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; background:var(--dr-border); }
+.dr-dot-tw  { background:var(--dr-tw); }
+.dr-dot-us  { background:var(--dr-us); }
+.dr-dot-pod { background:var(--dr-pod); }
+.dr-dot-twma { background:var(--dr-twma); }
+.dr-nav-subitems { margin:0 0 4px 10px; padding-left:10px; border-left:1px solid var(--dr-border); }
+.dr-nav-subitem {
+  display:flex; align-items:center; gap:6px; padding:5px 8px; border-radius:5px;
+  font-size:12px; color:var(--dr-muted); text-decoration:none; font-family:'IBM Plex Mono',monospace;
+}
+.dr-nav-subitem:hover { background:var(--dr-surface2); color:var(--dr-text); }
+.dr-nav-subitem.active { color:var(--dr-text); font-weight:600; }
+.dr-main { margin-left:220px; flex:1; display:flex; flex-direction:column; min-width:0; }
+.dr-topbar {
+  background:var(--dr-surface); border-bottom:1px solid var(--dr-border); padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  position:sticky; top:0; z-index:40;
+}
+.dr-topbar-left { display:flex; align-items:center; gap:12px; }
+.dr-page-title { font-size:15px; font-weight:600; color:var(--dr-text); }
+.dr-date-badge {
+  font-size:12px; font-family:'IBM Plex Mono',monospace; background:var(--dr-surface2); color:var(--dr-muted);
+  padding:3px 10px; border-radius:20px; border:1px solid var(--dr-border);
+}
+.dr-theme-btn {
+  background:var(--dr-surface2); border:1px solid var(--dr-border); border-radius:6px;
+  padding:5px 10px; color:var(--dr-muted); font-size:12px; cursor:pointer; font-family:inherit;
+}
+.dr-theme-btn:hover { color:var(--dr-text); }
+.dr-content { padding:24px; flex:1; background:var(--dr-bg); color:var(--dr-text); }
+/* 手機底部固定分頁列——跟 docs/index.html 的 .bottom-tabs 同樣樣式語彙，
+   讓報告頁面在手機上也能快速切換分類（側欄在手機上會整個隱藏，見下方）。 */
+.dr-bottom-tabs { display:none; position:fixed; bottom:0; left:0; right:0; background:var(--dr-surface); border-top:1px solid var(--dr-border); z-index:100; }
+.dr-tab-bar { display:flex; list-style:none; }
+.dr-tab-bar li { flex:1; display:flex; }
+.dr-tab-item { flex:1; display:flex; flex-direction:column; align-items:center; padding:10px 4px 12px; text-decoration:none; font-size:10px; color:var(--dr-muted); gap:4px; }
+.dr-tab-item.active { color:var(--dr-text); }
+.dr-tab-icon { font-size:18px; line-height:1; }
+@media (max-width:767px) {
+  .dr-sidebar { display:none; }
+  .dr-main { margin-left:0; }
+  .dr-content { padding:10px 6px 80px; }
+  .dr-topbar { padding:10px 16px; }
+  .dr-bottom-tabs { display:block; }
+}
+</style>
+<style>
+    
+    .wrap{max-width:720px;margin:0 auto;background:#161b22;border-radius:8px;
+          box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden}
+    .hdr{padding:18px 24px 14px;border-bottom:1px solid #30363d}
+    .hdr h2{margin:0;font-size:20px;color:#8ab4f8}
+    .hdr p{margin:4px 0 0;font-size:13px;color:#9198a1}
+    .card{border-left:4px solid #5b6eea;margin:16px;padding:12px 16px;
+          background:#21262d;border-radius:4px}
+    .card h3{margin:0 0 6px;font-size:16px;color:#8ab4f8}
+    .badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;
+           font-weight:bold;margin-right:4px}
+    .up{background:rgba(74,222,128,.12);color:#4ade80}
+    .dn{background:rgba(248,113,113,.12);color:#f87171}
+    .row{font-size:13px;margin:3px 0;color:#e6edf3}
+    .label{color:#9198a1;margin-right:4px}
+    table.fin{border-collapse:collapse;font-size:13px;margin:6px 0}
+    table.fin td{padding:2px 14px 2px 0;color:#d0d7de}
+    table.fin td:first-child{color:#9198a1;white-space:nowrap}
+    .pe-bar{background:rgba(96,165,250,.12);border-radius:4px;padding:6px 10px;
+            font-size:13px;margin:4px 0}
+    .price-box{background:#161b223e0;border-radius:4px;padding:6px 10px;
+               font-size:13px;margin:4px 0}
+    .verdict{font-size:13px;margin:4px 0}
+    .news-section{margin-top:8px;padding-top:6px;border-top:1px solid #30363d}
+    .inst-box{background:rgba(192,132,252,.12);border-radius:4px;padding:6px 10px;font-size:13px;margin:4px 0}
+    .margin-box{background:rgba(244,114,182,.12);border-radius:4px;padding:6px 10px;font-size:13px;margin:4px 0}
+    .gm-box{background:rgba(74,222,128,.12);border-radius:4px;padding:6px 10px;font-size:13px;margin:4px 0}
+    .verdict-box{border-radius:6px;padding:8px 12px;font-size:14px;font-weight:bold;margin:8px 0}
+    .v-strong-buy{background:#1b5e20;color:#fff}
+    .v-buy{background:#2e7d32;color:#fff}
+    .v-hold{background:#e65100;color:#fff}
+    .v-reduce{background:#b71c1c;color:#fff}
+    .v-avoid{background:#37474f;color:#fff}
+    .footer{text-align:center;font-size:11px;color:#6e7681;padding:14px;
+            border-top:1px solid #30363d}
+    .top-wrap{max-width:720px;margin:0 auto 16px;background:#161b22;
+              border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden}
+    .top-hdr{padding:14px 20px 12px;border-bottom:1px solid #30363d}
+    .top-hdr h2{margin:0;font-size:18px;color:#c4b5fd}
+    .top-hdr p{margin:3px 0 0;font-size:12px;color:#9198a1}
+    .top-body{display:flex;flex-wrap:wrap}
+    .top-item{flex:1 1 20%;padding:14px 16px;border-right:1px solid #30363d;
+              min-width:120px;box-sizing:border-box;text-align:center}
+    .top-item:last-child{border-right:none}
+    .top-rank{font-size:11px;color:#7d8590;font-weight:bold;margin-bottom:4px}
+    .top-code{font-size:14px;font-weight:bold;color:#8ab4f8;margin-bottom:6px}
+    .top-count{font-size:20px;font-weight:bold;color:#f87171}
+    .top-count .unit{font-size:11px;color:#7d8590;font-weight:normal;margin-left:2px}
+    .mkt-wrap{max-width:720px;margin:0 auto 16px;background:#161b22;
+              border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden}
+    .mkt-hdr{padding:14px 20px 12px;border-bottom:1px solid #30363d}
+    .mkt-hdr h2{margin:0;font-size:18px;color:#c9d1d9}
+    .mkt-hdr p{margin:3px 0 0;font-size:12px;color:#9198a1}
+    .mkt-body{display:flex;flex-wrap:wrap;gap:0;padding:0}
+    .mkt-item{flex:1 1 33%;padding:14px 20px;border-right:1px solid #30363d;
+              border-bottom:1px solid #30363d;min-width:180px;box-sizing:border-box}
+    .mkt-item:last-child{border-right:none}
+    .mkt-item-label{font-size:11px;color:#7d8590;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+    .mkt-item-val{font-size:22px;font-weight:bold;margin-bottom:2px}
+    .mkt-item-sub{font-size:12px;color:#9198a1}
+    .mkt-up{color:#f87171}
+    .mkt-dn{color:#4ade80}
+    .mkt-neu{color:#c9d1d9}
+    .status-strong{display:inline-block;background:rgba(74,222,128,.12);color:#4ade80;
+                   padding:2px 10px;border-radius:10px;font-size:13px;font-weight:bold}
+    .status-warn{display:inline-block;background:#161b223e0;color:#fb923c;
+                 padding:2px 10px;border-radius:10px;font-size:13px;font-weight:bold}
+    .status-danger{display:inline-block;background:rgba(248,113,113,.12);color:#f87171;
+                   padding:2px 10px;border-radius:10px;font-size:13px;font-weight:bold}
+    .hot-wrap{max-width:720px;margin:0 auto 16px;background:#161b228e1;
+              border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden}
+    .hot-hdr{padding:14px 20px 12px;border-bottom:1px solid #30363d}
+    .hot-hdr h2{margin:0;font-size:18px;color:#fb923c}
+    .hot-hdr p{margin:3px 0 0;font-size:12px;color:#9198a1}
+    .hot-body{padding:4px 0}
+    .topic-item{padding:12px 20px;border-bottom:1px solid rgba(245,158,11,.3)}
+    .topic-item:last-child{border-bottom:none}
+    .topic-title{font-size:14px;font-weight:bold;color:#fb923c;margin-bottom:5px}
+    .topic-detail{font-size:13px;color:#c9d1d9;line-height:1.7}
+    .review-wrap{max-width:720px;margin:16px auto 0;background:#161b22;
+                 border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);overflow:hidden}
+    .review-hdr{padding:14px 20px 12px;border-bottom:1px solid #30363d}
+    .review-hdr h2{margin:0;font-size:18px;color:#4ade80}
+    .review-hdr p{margin:3px 0 0;font-size:12px;color:#9198a1}
+    .review-body{padding:12px 16px}
+    .review-table{width:100%;border-collapse:collapse;font-size:13px}
+    .review-table th{background:#21262d;color:#c9d1d9;padding:7px 10px;
+                     text-align:left;font-weight:600;white-space:nowrap}
+    .review-table td{padding:7px 10px;border-bottom:1px solid #30363d;vertical-align:top}
+    .review-table tr:last-child td{border-bottom:none}
+    @media (max-width:480px) {
+      .card{margin:10px 6px;padding:10px 10px}
+      .top-hdr,.mkt-hdr,.hot-hdr,.review-hdr{padding-left:10px;padding-right:10px}
+      .top-item{padding-left:8px;padding-right:8px}
+      .mkt-item{padding-left:10px;padding-right:10px}
+      .topic-item{padding-left:10px;padding-right:10px}
+      .review-body{padding-left:8px;padding-right:8px}
+    }
+    </style>
+
+</head>
+<body>
+<div class="dr-layout">
+  <aside class="dr-sidebar">
+    <a class="dr-brand" href="../index.html">
+      <div class="dr-brand-name">📡 財經日報站</div>
+      <div class="dr-brand-sub">Stock · Market · Podcast</div>
+    </a>
+    <nav class="dr-nav">
+      <a class="dr-nav-item" href="../index.html">
+        <span class="dr-dot" style="background:var(--dr-all)"></span> 總覽
+      </a>
+      <a class="dr-nav-item" href="../podcast/latest.html">
+        <span class="dr-dot dr-dot-pod"></span> Podcast 摘要
+      </a>
+      <a class="dr-nav-item active" href="../tw_scout/latest.html">
+        <span class="dr-dot dr-dot-tw"></span> 台股選股雷達
+      </a>
+      <div class="dr-nav-subitems"><a class="dr-nav-subitem active" href="../tw_scout/2026-12-02.html">2026-12-02</a><a class="dr-nav-subitem" href="../tw_scout/2026-12-01.html">2026-12-01</a><a class="dr-nav-subitem" href="../tw_scout/2026-11-30.html">2026-11-30</a><a class="dr-nav-subitem" href="../tw_scout/2026-11-27.html">2026-11-27</a><a class="dr-nav-subitem" href="../tw_scout/2026-11-26.html">2026-11-26</a></div>
+      <a class="dr-nav-item" href="../us_scout/latest.html">
+        <span class="dr-dot dr-dot-us"></span> 美股選股雷達
+      </a>
+      <div class="dr-nav-subitems"><a class="dr-nav-subitem" href="../us_scout/2026-12-01.html">2026-12-01</a><a class="dr-nav-subitem" href="../us_scout/2026-11-30.html">2026-11-30</a><a class="dr-nav-subitem" href="../us_scout/2026-11-27.html">2026-11-27</a><a class="dr-nav-subitem" href="../us_scout/2026-11-26.html">2026-11-26</a><a class="dr-nav-subitem" href="../us_scout/2026-11-25.html">2026-11-25</a></div>
+      <a class="dr-nav-item" href="../tw_ma/latest.html">
+        <span class="dr-dot dr-dot-twma"></span> 台股族群強弱
+      </a>
+      <div class="dr-nav-subitems"><a class="dr-nav-subitem" href="../tw_ma/2026-12-02.html">2026-12-02</a><a class="dr-nav-subitem" href="../tw_ma/2026-12-01.html">2026-12-01</a><a class="dr-nav-subitem" href="../tw_ma/2026-11-30.html">2026-11-30</a><a class="dr-nav-subitem" href="../tw_ma/2026-11-27.html">2026-11-27</a><a class="dr-nav-subitem" href="../tw_ma/2026-11-26.html">2026-11-26</a></div>
+    </nav>
+  </aside>
+
+  <div class="dr-main">
+    <header class="dr-topbar">
+      <div class="dr-topbar-left">
+        <span class="dr-page-title">台股選股雷達</span>
+        <span class="dr-date-badge">2026-12-02</span>
+      </div>
+      <button class="dr-theme-btn" onclick="drToggleTheme()" id="dr-theme-btn">🌙</button>
+    </header>
+    <main class="dr-content">
+      
+  
+  <div class="top-wrap">
+    <div class="top-hdr">
+      <h2>🏆 近期熱門股</h2>
+      <p>近 22 個交易日通過技術篩選次數最多的前 5 檔個股</p>
+    </div>
+    <div class="top-body">
+        <div class="top-item">
+          <div class="top-rank">#1</div>
+          <div class="top-code">1802 台玻</div>
+          <div class="top-count">7<span class="unit"> 次</span></div>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">#2</div>
+          <div class="top-code">2610 華航</div>
+          <div class="top-count">5<span class="unit"> 次</span></div>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">#3</div>
+          <div class="top-code">1303 南亞</div>
+          <div class="top-count">5<span class="unit"> 次</span></div>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">#4</div>
+          <div class="top-code">2355 敬鵬</div>
+          <div class="top-count">5<span class="unit"> 次</span></div>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">#5</div>
+          <div class="top-code">2412 中華電</div>
+          <div class="top-count">4<span class="unit"> 次</span></div>
+        </div></div>
+  </div>
+  
+  <div class="mkt-wrap">
+    <div class="mkt-hdr">
+      <h2>📊 今日大盤概況</h2>
+      <p>2026/12/02　資料來源：yfinance（^TWII / 0050.TW / 00631L.TW）</p>
+    </div>
+    <div class="mkt-body">
+      <div class="mkt-item">
+        <div class="mkt-item-label">加權指數</div>
+        <div class="mkt-item-val mkt-dn">41,252</div><div class="mkt-item-sub mkt-dn">▼ -288　(-0.69%)</div>
+      </div>
+      <div class="mkt-item">
+        <div class="mkt-item-label">0050 YTD</div>
+        <div class="mkt-item-val mkt-up">▲ +48.28%</div><div class="mkt-item-sub">元大台灣 50 今年以來</div>
+      </div>
+      <div class="mkt-item">
+        <div class="mkt-item-label">大盤狀態（00631L 20MA）</div>
+        <div class="mkt-item-val" style="font-size:16px;margin-bottom:6px"><span class="status-strong">強勢區</span></div><div class="mkt-item-sub">多頭慣性，00631L 站上 20MA（27.4）</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hot-wrap">
+    <div class="hot-hdr">
+      <h2>🔥 今日市場熱門討論話題</h2>
+      <p>2026/12/02　資料來源：鉅亨網 / 工商時報 / 經濟日報 / Digitimes / 數位時代 / Yahoo財經</p>
+    </div>
+    <div class="hot-body"><div class="topic-item"><div class="topic-title">• 台股震盪翻黑下挫</div><div class="topic-detail">受美國調查輝達晶片走私及黃仁勳國會聽證衝擊，台股上演大怒神高低震盪1771點，終場由紅翻黑下跌288點，三大法人賣超10.61億元，台積電獨木難撐大局。 <a href="https://news.cnyes.com/news/id/6678119" target="_blank" style="display:inline-block;margin-top:5px;font-size:12px;color:#fb923c;text-decoration:none;border:1px solid #fb923c;border-radius:4px;padding:1px 7px">📰 原文連結</a></div></div><div class="topic-item"><div class="topic-title">• 輝達晶片遭調查與轉運</div><div class="topic-detail">美國調查AI晶片走私中國並傳喚輝達協助刑事調查，黃仁勳在國會聽證會上也首度鬆口承認輝達晶片遭轉運中國，引發市場賣壓出籠。 <a href="https://tw.stock.yahoo.com/news/%E7%BE%8E%E5%9C%8B%E8%AA%BF%E6%9F%A5ai%E6%99%B6%E7%89%87%E8%B5%B0%E7%A7%81%E4%B8%AD%E5%9C%8B-%E8%BC%9D%E9%81%94%E9%81%AD%E5%82%B3%E5%96%9A%E5%8D%94%E5%8A%A9%E5%88%91%E4%BA%8B%E8%AA%BF%E6%9F%A5-080507172.html" target="_blank" style="display:inline-block;margin-top:5px;font-size:12px;color:#fb923c;text-decoration:none;border:1px solid #fb923c;border-radius:4px;padding:1px 7px">📰 原文連結</a></div></div><div class="topic-item"><div class="topic-title">• 新台幣貶破33元關卡</div><div class="topic-detail">在強勢美元與外資調節台股影響下，新台幣匯價再度走貶，盤中一度貶破33元大關，終場收在32.991元，貶值4.8分。 <a href="https://news.cnyes.com/news/id/6678212" target="_blank" style="display:inline-block;margin-top:5px;font-size:12px;color:#fb923c;text-decoration:none;border:1px solid #fb923c;border-radius:4px;padding:1px 7px">📰 原文連結</a></div></div><div class="topic-item"><div class="topic-title">• 低軌衛星概念股強勢</div><div class="topic-detail">受惠低軌衛星題材發威，穩懋營運與市場表現亮眼，爆量亮燈攻上漲停版，成為盤面焦點股之一。 <a href="https://news.cnyes.com/news/id/6678064" target="_blank" style="display:inline-block;margin-top:5px;font-size:12px;color:#fb923c;text-decoration:none;border:1px solid #fb923c;border-radius:4px;padding:1px 7px">📰 原文連結</a></div></div></div>
+  </div>
+  <div class="wrap">
+    <div class="hdr">
+      <h2>🔭 台股選股雷達</h2>
+      <p>2026/12/02　共 10 支通過技術篩選</p>
+    </div>
+    <div class="card"><h3>▶ 2383 <a href="https://www.cnyes.com/twstock/2383" style="color:#8ab4f8;text-decoration:none">台光電</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$4,180.0</span>&nbsp;<span class="badge up">+6.9% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 鉅亨</span></h3><div class="verdict-box v-buy">✅ 買入　<span style="font-weight:normal;font-size:13px">基期適中且有投信買盤支撐，位階健康可偏多看待</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">低軌衛星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">iPhone</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">Mini LED</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">5G</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">華為</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 AI伺服器</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 先進封裝</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 AI供應鏈</span></div><div class="row">🌐 全球相關股票：NVDA(AI供應鏈) +2.7%, AVGO(AI供應鏈) +5.4%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+6.9%)&nbsp;｜&nbsp;站上20MA (+11.0%)&nbsp;｜&nbsp;量比 1.2x&nbsp;｜&nbsp;RSI 51</div><div class="row">📊 量比 1.2x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">51</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#f87171">-149張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+772張</span>&nbsp;｜&nbsp;自營 <span style="color:#f87171">-28張</span>&nbsp;｜&nbsp;合計 <span style="color:#4ade80">+596張</span></div><div class="margin-box">📉 融資：餘額 3,375張 增減 +237張&nbsp;｜&nbsp;融券：餘額 23張 增減 -6張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 09:34]</span> <a href="https://news.cnyes.com/news/id/6677844" style="color:#60a5fa;text-decoration:none">〈台股開盤〉輝達GTC利多點火、低軌衛星助攻 台股漲逾千點後收斂</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 08:30]</span> <a href="https://news.cnyes.com/news/id/6677738" style="color:#60a5fa;text-decoration:none">【AI資金大洗牌？】大摩首選換人！博通擠下輝達！台股這9檔將是最大贏家！</a></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 413.0</td><td>2024: 643.8</td><td>2025: 942.6</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 608.8</td></tr><tr><td>💰 EPS(元)</td><td>2023: 15.32</td><td>2024: 26.73</td><td>2025: 40.88</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 40.47</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：27% → 28% → 30% → <b style="color:#60a5fa">38%</b>　｜　庫存天數：75天 → 74天 → 92天</div><div class="pe-bar">▪ 本益比：目前 <b>42.8x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 14x ~ 66x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>14.8x</b></div><div class="price-box">▪ 合理股價 <b>$3,940</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$8,462</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中高（52W 中位 40x）  | 前瞻 14.8x（隱含獲利成長 +189%）</div></div><div class="card"><h3>▶ 1802 <a href="https://www.cnyes.com/twstock/1802" style="color:#8ab4f8;text-decoration:none">台玻</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$66.1</span>&nbsp;<span class="badge up">+5.8% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 量</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">週轉率與法人籌碼未明顯凝聚，雖有漲價題材但追高風險大</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 玻纖布漲價</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 玻璃纖維</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 題材股</span></div><div class="row">🌐 全球相關股票：6501.T(玻纖龍頭) +3.2%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+5.8%)&nbsp;｜&nbsp;站上20MA (+0.8%)&nbsp;｜&nbsp;量比 1.3x&nbsp;｜&nbsp;RSI 38</div><div class="row">📊 量比 1.3x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">38</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#f87171">-6,200張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+2,169張</span>&nbsp;｜&nbsp;自營 <span style="color:#f87171">-342張</span>&nbsp;｜&nbsp;合計 <span style="color:#f87171">-4,372張</span></div><div class="margin-box">📉 融資：餘額 59,534張 增減 -7,420張&nbsp;｜&nbsp;融券：餘額 3,618張 增減 +1,360張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 13:14]</span> <a href="https://news.cnyes.com/news/id/6676854" style="color:#60a5fa;text-decoration:none">〈焦點股〉台廠宣布玻纖布再漲三成 台玻爆量亮燈漲停板衝上月線</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• AI伺服器帶動PCB上游材料升級，電子級高階玻纖布供應吃緊，富喬啟動2026年第2波漲價，目標調漲30%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;台玻受題材激勵盤中爆量30萬張攻上漲停68.2元，台玻、富喬、建榮同步亮燈，南亞一度漲逾8%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;業界估玻纖布短缺恐延續至2027年下半年後；台玻11月董事會已通過擴產，投資逾90億元。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 456.2</td><td>2024: 425.0</td><td>2025: 414.9</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 141.3</td></tr><tr><td>💰 EPS(元)</td><td>2023: 0.01</td><td>2024: -0.54</td><td>2025: -0.20</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 0.93</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：10% → 9% → 12% → <b style="color:#60a5fa">32%</b>　｜　庫存天數：100天 → 104天 → 106天</div><div class="pe-bar">▪ 本益比：目前 <b>35.3x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 17x ~ 48x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>19.7x</b></div><div class="price-box">▪ 合理股價 <b>$61</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$100</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中高（52W 中位 33x）  | 前瞻 19.7x（隱含獲利成長 +79%）</div></div><div class="card"><h3>▶ 2355 <a href="https://www.cnyes.com/twstock/2355" style="color:#8ab4f8;text-decoration:none">敬鵬</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$69.8</span>&nbsp;<span class="badge up">+7.1% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 量+鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">乖離率過高且週轉率極大，短線當沖與過熱風險高需慎防回檔</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">歐元貶值</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">Toyota</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">低軌衛星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">電動車/油電車</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">汽車電子</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 PCB車用</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 車用概念</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 財報亮眼</span></div><div class="row">🌐 全球相關股票：AAPL(主要客戶) -0.8%, TSLA(車用客戶) +2.6%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+7.1%)&nbsp;｜&nbsp;站上20MA (+21.3%)&nbsp;｜&nbsp;量比 3.3x&nbsp;｜&nbsp;RSI 57</div><div class="row">📊 量比 3.3x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">57</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#4ade80">+16,644張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+1,055張</span>&nbsp;｜&nbsp;自營 <span style="color:#f87171">-1,812張</span>&nbsp;｜&nbsp;合計 <span style="color:#4ade80">+15,888張</span></div><div class="margin-box">📉 融資：餘額 18,581張 增減 +1,948張&nbsp;｜&nbsp;融券：餘額 1,180張 增減 +455張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 14:15]</span> <a href="https://news.cnyes.com/news/id/6676898" style="color:#60a5fa;text-decoration:none">〈台股盤後〉龍頭股推盤中千點漲點後收歛 收盤只漲420點台積電收平盤</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股今漲420.49點至41540.04點，盤中一度大漲1171.45點，成交值1兆160億元。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;記憶體、被動元件、伺服器及PCB、低軌衛星概念股走強，華通、敬鵬、燿華漲停，昇達科收漲5.85%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;國安基金進場護盤、金管會限空令助攻反彈，分析師指後續關注美國Fed升息決策。</div></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 10:03]</span> <a href="https://news.cnyes.com/news/id/6676646" style="color:#60a5fa;text-decoration:none">〈焦點股〉敬鵬前3季EPS達2.42元超越去年全年  股價滾量攻漲停</a></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 167.5</td><td>2024: 163.6</td><td>2025: 157.8</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 48.1</td></tr><tr><td>💰 EPS(元)</td><td>2023: 1.93</td><td>2024: 2.86</td><td>2025: 1.60</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 1.35</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：13% → 14% → 12% → <b style="color:#60a5fa">20%</b>　｜　庫存天數：80天 → 82天 → 91天</div><div class="pe-bar">▪ 本益比：目前 <b>20.8x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 9x ~ 23x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>10.2x</b></div><div class="price-box">▪ 合理股價 <b>$53</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$64</b>（分析師目標）</div><div class="verdict">▪ 估值：⚠️ 估值偏高（接近52W高點 23x）  | 前瞻 10.2x（隱含獲利成長 +104%）</div></div><div class="card"><h3>▶ 2313 <a href="https://www.cnyes.com/twstock/2313" style="color:#8ab4f8;text-decoration:none">華通</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$226.0</span>&nbsp;<span class="badge up">+12.6% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 量+鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">乖離率過高且量比偏大，雖有土洋合買但短線過熱風險高</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">AirPods</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">低軌衛星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">三星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">iPhone</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">Google Pixel</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 低軌衛星</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 蘋果概念</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 PCB載板</span></div><div class="row">🌐 全球相關股票：AAPL(主要客戶) -0.8%, TSLA(低軌衛星) +2.6%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+12.6%)&nbsp;｜&nbsp;站上20MA (+24.1%)&nbsp;｜&nbsp;量比 3.0x&nbsp;｜&nbsp;RSI 59</div><div class="row">📊 量比 3.0x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">59</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#4ade80">+5,844張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+12,101張</span>&nbsp;｜&nbsp;自營 <span style="color:#4ade80">+704張</span>&nbsp;｜&nbsp;合計 <span style="color:#4ade80">+18,650張</span></div><div class="margin-box">📉 融資：餘額 29,068張 增減 +1,209張&nbsp;｜&nbsp;融券：餘額 3,166張 增減 -472張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 09:34]</span> <a href="https://news.cnyes.com/news/id/6677844" style="color:#60a5fa;text-decoration:none">〈台股開盤〉輝達GTC利多點火、低軌衛星助攻 台股漲逾千點後收斂</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 14:15]</span> <a href="https://news.cnyes.com/news/id/6676898" style="color:#60a5fa;text-decoration:none">〈台股盤後〉龍頭股推盤中千點漲點後收歛 收盤只漲420點台積電收平盤</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股今漲420.49點至41540.04點，盤中一度大漲1171.45點，成交值1兆160億元。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;記憶體、被動元件、伺服器及PCB、低軌衛星概念股走強，華通、敬鵬、燿華漲停，昇達科收漲5.85%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;國安基金進場護盤、金管會限空令助攻反彈，分析師指後續關注美國Fed升息決策。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 670.8</td><td>2024: 724.6</td><td>2025: 760.0</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 225.8</td></tr><tr><td>💰 EPS(元)</td><td>2023: 3.38</td><td>2024: 4.54</td><td>2025: 5.32</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 1.78</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：15% → 16% → 19% → <b style="color:#60a5fa">21%</b>　｜　庫存天數：52天 → 51天 → 68天</div><div class="pe-bar">▪ 本益比：目前 <b>33.2x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 12x ~ 45x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>17.4x</b></div><div class="price-box">▪ 合理股價 <b>$194</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$283</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中高（52W 中位 28x）  | 前瞻 17.4x（隱含獲利成長 +91%）</div></div><div class="card"><h3>▶ 2344 <a href="https://www.cnyes.com/twstock/2344" style="color:#8ab4f8;text-decoration:none">華邦電</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$114.0</span>&nbsp;<span class="badge up">+2.2% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 量</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">三大法人同步大幅賣超且技術面偏弱，缺乏買盤支撐暫宜觀望</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">智慧音箱</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">汽車電子</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">蘋果200大供應商</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 記憶體族群</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 DRAM題材</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 CSP追加訂單</span></div><div class="row">🌐 全球相關股票：MU(記憶體同業) +6.0%, SSNLF(記憶體同業) +0.0%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+2.2%)&nbsp;｜&nbsp;站上20MA (+1.1%)&nbsp;｜&nbsp;量比 1.3x&nbsp;｜&nbsp;RSI 44</div><div class="row">📊 量比 1.3x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">44</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#f87171">-17,533張</span>&nbsp;｜&nbsp;投信 <span style="color:#f87171">-1,438張</span>&nbsp;｜&nbsp;自營 <span style="color:#4ade80">+188張</span>&nbsp;｜&nbsp;合計 <span style="color:#f87171">-18,781張</span></div><div class="margin-box">📉 融資：餘額 72,263張 增減 -2,492張&nbsp;｜&nbsp;融券：餘額 5,452張 增減 +544張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 15:09]</span> <a href="https://news.cnyes.com/news/id/6676923" style="color:#60a5fa;text-decoration:none">研調：北美CSP追加訂單驅動 DRAM產業Q3營收季增24.5%</a></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 750.1</td><td>2024: 816.1</td><td>2025: 894.1</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 823.3</td></tr><tr><td>💰 EPS(元)</td><td>2023: -0.25</td><td>2024: 0.13</td><td>2025: 0.88</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 7.87</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：30% → 29% → 35% → <b style="color:#60a5fa">71%</b>　｜　庫存天數：166天 → 153天 → 162天</div><div class="pe-bar">▪ 本益比：目前 <b>7.1x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 3x ~ 15x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>2.3x</b></div><div class="price-box">▪ 合理股價 <b>$144</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$220</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中低（52W 中位 9x）  | 前瞻 2.3x（隱含獲利成長 +213%）</div></div><div class="card"><h3>▶ 2603 <a href="https://www.cnyes.com/twstock/2603" style="color:#8ab4f8;text-decoration:none">長榮</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$256.0</span>&nbsp;<span class="badge up">+1.0% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">投信大幅調節且外資動向分歧，量能平淡缺乏攻擊動能</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 航運類股</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 貨櫃航運</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 高殖利率</span></div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+1.0%)&nbsp;｜&nbsp;站上20MA (+1.7%)&nbsp;｜&nbsp;量比 1.2x&nbsp;｜&nbsp;RSI 53</div><div class="row">📊 量比 1.2x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">53</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#4ade80">+13,408張</span>&nbsp;｜&nbsp;投信 <span style="color:#f87171">-13,782張</span>&nbsp;｜&nbsp;自營 <span style="color:#4ade80">+634張</span>&nbsp;｜&nbsp;合計 <span style="color:#4ade80">+260張</span></div><div class="margin-box">📉 融資：餘額 6,913張 增減 +164張&nbsp;｜&nbsp;融券：餘額 315張 增減 -4張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 10:13]</span> <a href="https://news.cnyes.com/news/id/6677892" style="color:#60a5fa;text-decoration:none">〈ETF成分股調整〉00878歲末換股三進二出 納入永豐金、第一金、群聯</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 00878追蹤的MSCI臺灣ESG永續高股息精選30指數半年審核，12月1日生效&#10;新增第一金、永豐金、群聯；刪除中租-KY、長榮&#10;江宇騰：篩選結合股利、ESG與流動性，兼顧收益與永續。</div></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 18:32]</span> <a href="https://news.cnyes.com/news/id/6677245" style="color:#60a5fa;text-decoration:none">三大法人齊買超257億元 外資連兩日回補現貨連買船票、續布期指空單</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股今(1)日收41540.04點，上漲420.49點，成交值1兆160億元；三大法人合計買超257.31億元。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;外資連續第2天買超台股，並回補長榮、萬海等航運股，長榮已連8日獲外資買超。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;簡伯儀指在國安基金進場與金管會限空令下，大盤反彈後續關注美國Fed是否升息。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 2,767.1</td><td>2024: 4,635.7</td><td>2025: 3,790.7</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 1,467.8</td></tr><tr><td>💰 EPS(元)</td><td>2023: 16.32</td><td>2024: 64.41</td><td>2025: 31.68</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 21.53</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：18% → 38% → 24% → <b style="color:#60a5fa">38%</b>　｜　庫存天數：16天 → 14天 → 13天</div><div class="pe-bar">▪ 本益比：目前 <b>7.0x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 5x ~ 8x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>7.7x</b></div><div class="price-box">▪ 合理股價 <b>$227</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$278</b>（分析師目標）</div><div class="verdict">▪ 估值：⚠️ 估值偏高（接近52W高點 8x）  | 前瞻 7.7x</div></div><div class="card"><h3>▶ 2367 <a href="https://www.cnyes.com/twstock/2367" style="color:#8ab4f8;text-decoration:none">燿華</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$45.3</span>&nbsp;<span class="badge up">+18.0% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">乖離率過高且量比偏大，技術面過熱有追高拉回風險</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">AirPods</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">低軌衛星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">ADAS</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">汽車電子</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">蘋果200大供應商</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 低軌衛星</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 PCB載板</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 蘋果概念</span></div><div class="row">🌐 全球相關股票：AAPL(主要客戶) -0.8%, TSLA(低軌衛星) +2.6%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+18.0%)&nbsp;｜&nbsp;站上20MA (+26.2%)&nbsp;｜&nbsp;量比 3.2x&nbsp;｜&nbsp;RSI 59</div><div class="row">📊 量比 3.2x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">59</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#4ade80">+3,170張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+0張</span>&nbsp;｜&nbsp;自營 <span style="color:#4ade80">+8張</span>&nbsp;｜&nbsp;合計 <span style="color:#4ade80">+3,178張</span></div><div class="margin-box">📉 融資：餘額 21,701張 增減 +873張&nbsp;｜&nbsp;融券：餘額 785張 增減 +276張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 09:34]</span> <a href="https://news.cnyes.com/news/id/6677844" style="color:#60a5fa;text-decoration:none">〈台股開盤〉輝達GTC利多點火、低軌衛星助攻 台股漲逾千點後收斂</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 14:15]</span> <a href="https://news.cnyes.com/news/id/6676898" style="color:#60a5fa;text-decoration:none">〈台股盤後〉龍頭股推盤中千點漲點後收歛 收盤只漲420點台積電收平盤</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股今漲420.49點至41540.04點，盤中一度大漲1171.45點，成交值1兆160億元。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;記憶體、被動元件、伺服器及PCB、低軌衛星概念股走強，華通、敬鵬、燿華漲停，昇達科收漲5.85%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;國安基金進場護盤、金管會限空令助攻反彈，分析師指後續關注美國Fed升息決策。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 149.6</td><td>2024: 185.3</td><td>2025: 162.5</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 45.7</td></tr><tr><td>💰 EPS(元)</td><td>2023: -0.49</td><td>2024: 2.25</td><td>2025: 0.69</td><td style="color:#60a5fa;font-weight:bold">2026Q3: -0.10</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：9% → 19% → 15% → <b style="color:#60a5fa">9%</b>　｜　庫存天數：63天 → 62天 → 79天</div><div class="pe-bar">▪ 本益比：前瞻 <b>15.7x</b></div><div class="price-box">▪ 預測股價 <b>$30</b>（分析師目標）</div></div><div class="card"><h3>▶ 3491 <a href="https://www.cnyes.com/twstock/3491" style="color:#8ab4f8;text-decoration:none">昇達科</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$1,635.0</span>&nbsp;<span class="badge up">+4.3% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TWO · 鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">乖離率偏高且本益比偏高，短線無三大法人明顯著墨暫觀望</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">歐元貶值</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">低軌衛星</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">5G</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">華為</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 低軌衛星</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 太空產業</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 網通概念</span></div><div class="row">🌐 全球相關股票：GOOGL(低軌衛星) +1.6%, AMZN(低軌衛星) +1.4%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+4.3%)&nbsp;｜&nbsp;站上20MA (+17.8%)&nbsp;｜&nbsp;量比 2.3x&nbsp;｜&nbsp;RSI 57</div><div class="row">📊 量比 2.3x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">57</b></div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 09:34]</span> <a href="https://news.cnyes.com/news/id/6677844" style="color:#60a5fa;text-decoration:none">〈台股開盤〉輝達GTC利多點火、低軌衛星助攻 台股漲逾千點後收斂</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 14:15]</span> <a href="https://news.cnyes.com/news/id/6676898" style="color:#60a5fa;text-decoration:none">〈台股盤後〉龍頭股推盤中千點漲點後收歛 收盤只漲420點台積電收平盤</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股今漲420.49點至41540.04點，盤中一度大漲1171.45點，成交值1兆160億元。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;記憶體、被動元件、伺服器及PCB、低軌衛星概念股走強，華通、敬鵬、燿華漲停，昇達科收漲5.85%。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;國安基金進場護盤、金管會限空令助攻反彈，分析師指後續關注美國Fed升息決策。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 15.9</td><td>2024: 23.3</td><td>2025: 24.5</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 8.4</td></tr><tr><td>💰 EPS(元)</td><td>2023: 2.91</td><td>2024: 7.94</td><td>2025: 7.53</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 3.65</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：40% → 51% → 51% → <b style="color:#60a5fa">50%</b>　｜　庫存天數：62天 → 71天 → 73天</div><div class="pe-bar">▪ 本益比：目前 <b>103.2x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 32x ~ 139x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>48.7x</b></div><div class="price-box">▪ 合理股價 <b>$1,358</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$1,903</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中高（52W 中位 86x）  | 前瞻 48.7x（隱含獲利成長 +112%）</div></div><div class="card"><h3>▶ 3661 <a href="https://www.cnyes.com/twstock/3661" style="color:#8ab4f8;text-decoration:none">世芯-KY</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$3,930.0</span>&nbsp;<span class="badge up">+1.1% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">外資賣超且籌碼未明顯集中，雖具AI題材但短線建議觀望</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">AI人工智慧</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">Intel</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">比特幣挖礦</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">台積電</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">矽智財(IP)</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 ASIC設計</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 AI伺服器</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 高速運算</span></div><div class="row">🌐 全球相關股票：AVGO(ASIC夥伴) +5.4%, AMZN(主要客戶) +1.4%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+1.1%)&nbsp;｜&nbsp;站上20MA (+8.8%)&nbsp;｜&nbsp;量比 1.5x&nbsp;｜&nbsp;RSI 53</div><div class="row">📊 量比 1.5x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">53</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#f87171">-450張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+155張</span>&nbsp;｜&nbsp;自營 <span style="color:#f87171">-4張</span>&nbsp;｜&nbsp;合計 <span style="color:#f87171">-298張</span></div><div class="margin-box">📉 融資：餘額 3,777張 增減 -75張&nbsp;｜&nbsp;融券：餘額 33張 增減 -5張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/02 08:30]</span> <a href="https://news.cnyes.com/news/id/6677738" style="color:#60a5fa;text-decoration:none">【AI資金大洗牌？】大摩首選換人！博通擠下輝達！台股這9檔將是最大贏家！</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 17:12]</span> <a href="https://news.cnyes.com/news/id/6677089" style="color:#60a5fa;text-decoration:none">大盤爆量站穩月線！融資沒跟上卻上演驚奇軋空，聰明錢正悄悄轉進「這兩大低基期黑馬」</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 台股加權指數收41540.04點、漲420.49點，成交值1.01兆元，與櫃買指數雙雙站上月線。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;融資未明顯增加，盤面延續軋空手；先鋒股逼近季線後轉弱，資金轉向低基期補漲族群。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;尖點攻上漲停，新應材、昇陽半導體轉強；今晚聚焦黃仁勳聽證會與美元高檔風險。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 304.8</td><td>2024: 519.7</td><td>2025: 309.3</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 260.5</td></tr><tr><td>💰 EPS(元)</td><td>2023: 38.51</td><td>2024: 74.65</td><td>2025: 64.83</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 37.65</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：22% → 20% → 26% → <b style="color:#60a5fa">18%</b>　｜　庫存天數：179天 → 76天 → 111天</div><div class="pe-bar">▪ 本益比：目前 <b>40.8x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 26x ~ 59x&nbsp;&nbsp;|&nbsp;&nbsp;前瞻 <b>18.9x</b></div><div class="price-box">▪ 合理股價 <b>$4,063</b>（52W P/E中位 × EPS）&nbsp;&nbsp;|&nbsp;&nbsp;預測股價 <b>$5,494</b>（分析師目標）</div><div class="verdict">▪ 估值：📌 估值中低（52W 中位 42x）  | 前瞻 18.9x（隱含獲利成長 +116%）</div></div><div class="card"><h3>▶ 6426 <a href="https://www.cnyes.com/twstock/6426" style="color:#8ab4f8;text-decoration:none">統新</a>&nbsp;&nbsp;<span style="font-weight:normal;font-size:14px">$270.0</span>&nbsp;<span class="badge up">+4.3% vs 5MA</span>&nbsp;<span style="font-weight:normal;font-size:11px;color:#6e7681">.TW · 鉅亨</span></h3><div class="verdict-box v-hold">⚠️ 觀望　<span style="font-weight:normal;font-size:13px">外資小幅調節且籌碼面普通，雖受光通訊激勵但仍待量能凝聚</span></div><div class="row" style="margin:5px 0">🏷 <span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">5G</span><span style="background:rgba(74,222,128,.12);color:#4ade80;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">大數據2.0</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 光通訊</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 光濾片</span><span style="background:rgba(96,165,250,.12);color:#60a5fa;padding:2px 9px;border-radius:10px;font-size:12px;margin-right:4px;display:inline-block;margin-bottom:3px">🔖 網通題材</span></div><div class="row">🌐 全球相關股票：LITE(光通訊同業) +5.4%, MRVL(光通訊客戶) +6.0%</div><div class="row" style="font-size:11px;color:#c4b5fd;background:rgba(192,132,252,.12);border-radius:4px;padding:4px 8px;margin:3px 0">🔍 篩選依據：價站5MA (+4.3%)&nbsp;｜&nbsp;站上20MA (+8.8%)&nbsp;｜&nbsp;量比 1.7x&nbsp;｜&nbsp;RSI 48</div><div class="row">📊 量比 1.7x&nbsp;|&nbsp;RSI <b style="color:#e6edf3">48</b></div><div class="inst-box">🏦 三大法人：外資 <span style="color:#f87171">-215張</span>&nbsp;｜&nbsp;投信 <span style="color:#4ade80">+0張</span>&nbsp;｜&nbsp;自營 <span style="color:#4ade80">+35張</span>&nbsp;｜&nbsp;合計 <span style="color:#f87171">-180張</span></div><div class="margin-box">📉 融資：餘額 2,165張 增減 -27張&nbsp;｜&nbsp;融券：餘額 32張 增減 +5張</div><div class="news-section"><div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 20:40]</span> <a href="https://news.cnyes.com/news/id/6677408" style="color:#60a5fa;text-decoration:none">受惠光濾片關鍵材料價格上揚 法人估統新2027獲利維持高成長</a></div>
+<div style="margin:4px 0"><span style="color:#7d8590;font-size:12px">[12/01 13:38]</span> <a href="https://news.cnyes.com/news/id/6676867" style="color:#60a5fa;text-decoration:none">〈焦點股〉邁威爾、Lumentum大漲 激勵光通訊股臉紅超過10檔亮燈漲停版</a><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• 邁威爾(MRVL-US)將於周二(2日)公布第3季財報，分析師預期營收與獲利將顯著環比加速增長。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;外電指邁威爾已向Lumentum採購雷射技術，並積極擴大光學與光子技術布局，強化資料中心高速連接能力。</div><div style="color:#c9d1d9;font-size:13px;padding-left:12px">• &#10;消息帶動台股光通訊族群走強，聯亞、光聖連2日漲停，族群超過10檔個股亮燈。</div></div></div><table class="fin"><tr><td>📈 營收(億)</td><td>2023: 3.6</td><td>2024: 3.3</td><td>2025: 4.9</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 2.2</td></tr><tr><td>💰 EPS(元)</td><td>2023: -2.68</td><td>2024: -3.58</td><td>2025: -0.78</td><td style="color:#60a5fa;font-weight:bold">2026Q3: 2.06</td></tr><tr><td colspan="10" style="color:#7d8590;font-size:11px;padding-top:2px">※ <b style="color:#60a5fa">2026Q3</b> 為最新季報，其餘為年度合計</td></tr></table><div class="gm-box">▪ 毛利率：10% → 1% → 30% → <b style="color:#60a5fa">52%</b>　｜　庫存天數：135天 → 96天 → 88天</div><div class="pe-bar">▪ 本益比：目前 <b>46.2x</b>&nbsp;&nbsp;|&nbsp;&nbsp;52W 13x ~ 70x</div><div class="price-box">▪ 合理股價 <b>$244</b>（52W P/E中位 × EPS）</div><div class="verdict">▪ 估值：📌 估值中高（52W 中位 42x）</div></div>
+    <div class="footer">本報告為資訊彙整，非投資建議。資料來源：TWSE / TPEx / 鉅亨網 / yfinance</div>
+  </div>
+  
+  <div class="review-wrap">
+    <div class="review-hdr">
+      <h2>📋 動能延續追蹤</h2>
+      <p>2026/11/27 評為「積極買入 / 買入」— 3 個交易日後績效</p>
+    </div>
+    <div class="review-body">
+      <table class="review-table">
+        <thead>
+          <tr>
+            <th>股票</th>
+            <th style="text-align:right">買入收盤價</th>
+            <th style="text-align:right">今日收盤</th>
+            <th style="text-align:right">報酬</th>
+            <th>當時 AI 評語</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><a href="https://www.cnyes.com/twstock/2313" style="color:#8ab4f8;text-decoration:none">
+              2313 華通</a></td>
+          <td style="text-align:right;color:#c9d1d9">$184.5</td>
+          <td style="text-align:right;color:#c9d1d9">$226.0</td>
+          <td style="text-align:right;font-weight:bold;color:#f87171">🔴 +22.5%</td>
+          <td style="color:#9198a1;font-size:12px">土洋合買法人同步買超，基本面佳，受惠電動車及低軌衛星題材。</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.cnyes.com/twstock/3017" style="color:#8ab4f8;text-decoration:none">
+              3017 奇鋐</a></td>
+          <td style="text-align:right;color:#c9d1d9">$2,805.0</td>
+          <td style="text-align:right;color:#c9d1d9">$2,830.0</td>
+          <td style="text-align:right;font-weight:bold;color:#f87171">🔴 +0.9%</td>
+          <td style="color:#9198a1;font-size:12px">毛利率持續成長且法人小幅買超，基本面穩健。</td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+    </main>
+  </div>
+
+  <nav class="dr-bottom-tabs">
+    <ul class="dr-tab-bar"><li><a class="dr-tab-item" href="../index.html"><span class="dr-tab-icon">🏠</span><span>總覽</span></a></li><li><a class="dr-tab-item" href="../podcast/latest.html"><span class="dr-tab-icon">🎙</span><span>Podcast</span></a></li><li><a class="dr-tab-item active" href="../tw_scout/latest.html"><span class="dr-tab-icon">📡</span><span>台股</span></a></li><li><a class="dr-tab-item" href="../us_scout/latest.html"><span class="dr-tab-icon">🔭</span><span>美股</span></a></li><li><a class="dr-tab-item" href="../tw_ma/latest.html"><span class="dr-tab-icon">📊</span><span>族群</span></a></li></ul>
+  </nav>
+</div>
+<script>
+(function() {
+  var saved = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('dr-theme-btn').textContent = saved === 'dark' ? '🌙' : '☀️';
+})();
+function drToggleTheme() {
+  var cur = document.documentElement.getAttribute('data-theme');
+  var next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  document.getElementById('dr-theme-btn').textContent = next === 'dark' ? '🌙' : '☀️';
+}
+</script>
+</body>
+</html>
