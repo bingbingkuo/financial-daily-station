@@ -1,28 +1,28 @@
 {
   "sox": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 9626.7998046875,
+    "chg_pct": -2.5942090949684036,
+    "ytd": 30.666287395254383
   },
   "ndx": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 24689.009765625,
+    "chg_pct": -0.4477451139291707,
+    "ytd": 6.2549578061643105
   },
   "dji": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 51257.3203125,
+    "chg_pct": 0.6321588558530563,
+    "ytd": 5.942099285219022
   },
   "vix": {
-    "close": null,
-    "chg_pct": null
+    "close": 21.0,
+    "chg_pct": 14.254629808830318
   },
   "tnx": {
-    "close": null
+    "close": 5.02400016784668
   },
   "tyx": {
-    "close": null
+    "close": 5.379000186920166
   },
-  "spy_ytd": null
+  "spy_ytd": 8.996445173639597
 }

@@ -1,5 +1,9 @@
 window.US_SCOUT_MANIFEST = [
   {
+    "date": "2026-12-03",
+    "file": "2026-12-03.html"
+  },
+  {
     "date": "2026-12-02",
     "file": "2026-12-02.html"
   },
