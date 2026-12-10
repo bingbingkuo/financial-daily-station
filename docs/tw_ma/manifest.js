@@ -1,5 +1,9 @@
 window.TW_MA_MANIFEST = [
   {
+    "date": "2026-12-10",
+    "file": "2026-12-10.html"
+  },
+  {
     "date": "2026-12-09",
     "file": "2026-12-09.html"
   },
