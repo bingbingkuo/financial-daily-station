@@ -1,5 +1,9 @@
 window.TW_SCOUT_MANIFEST = [
   {
+    "date": "2026-12-11",
+    "file": "2026-12-11.html"
+  },
+  {
     "date": "2026-12-10",
     "file": "2026-12-10.html"
   },
