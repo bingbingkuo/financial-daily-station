@@ -1,18 +1,18 @@
 {
   "sox": {
-    "close": 9228.1396484375,
-    "chg_pct": 3.2944398436768982,
-    "ytd": 25.255201301593743
-  },
-  "ndx": {
     "close": null,
     "chg_pct": null,
     "ytd": null
   },
+  "ndx": {
+    "close": null,
+    "chg_pct": null,
+    "ytd": 0.42481732031464675
+  },
   "dji": {
     "close": null,
     "chg_pct": null,
-    "ytd": 4.862887549802631
+    "ytd": null
   },
   "vix": {
     "close": null,
@@ -24,5 +24,5 @@
   "tyx": {
     "close": null
   },
-  "spy_ytd": 6.914943569461284
+  "spy_ytd": null
 }
