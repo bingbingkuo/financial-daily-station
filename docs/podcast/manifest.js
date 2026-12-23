@@ -1,5 +1,9 @@
 window.PODCAST_MANIFEST = [
   {
+    "date": "2026-12-23",
+    "file": "2026-12-23.html"
+  },
+  {
     "date": "2026-12-19",
     "file": "2026-12-19.html"
   },
