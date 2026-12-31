@@ -1,28 +1,28 @@
 window.US_MARKET_OVERVIEW = {
   "sox": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 9491.349609375,
+    "chg_pct": -1.488875723631631,
+    "ytd": 28.827797501673285
   },
   "ndx": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 24729.8203125,
+    "chg_pct": -0.8281481877165132,
+    "ytd": 6.430595589024568
   },
   "dji": {
-    "close": null,
-    "chg_pct": null,
-    "ytd": null
+    "close": 49962.51171875,
+    "chg_pct": -0.977941692787202,
+    "ytd": 3.2659012366650706
   },
   "vix": {
-    "close": null,
-    "chg_pct": null
+    "close": 17.860000610351562,
+    "chg_pct": 6.183120894154169
   },
   "tnx": {
-    "close": null
+    "close": 5.056000232696533
   },
   "tyx": {
-    "close": null
+    "close": 5.4710001945495605
   },
-  "spy_ytd": null
+  "spy_ytd": 7.982797446517987
 };
